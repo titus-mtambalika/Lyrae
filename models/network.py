@@ -130,7 +130,11 @@ class NeuralNetwork:
 				loss = (a - y_batch) ** 2
 				dL_da = 2 * (a - y_batch)
 				self._backprop(delta = dL_da)
-			if (epoch % 100)== 0:
+
+
+
+			if not (epoch % 100):
+
 				print(f"Epoch = {epoch} of {epochs}")
 				print(f"Loss = {np.sum(loss):.2f}")
 				

@@ -1,4 +1,5 @@
 from models import optimization as op
+from models import optimization as op
 import numpy as np
 
 class Layer:

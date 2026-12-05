@@ -68,3 +68,13 @@ def he_initialization(n_in, weights, activation_func):
 	else:
 		init_scalar = n_in ** -0.5
 	return weights * init_scalar
+
+def train_test_split(X, y, test_size = 0.2):
+	samples = X.shape[0]
+	n_train = int(samples * (1 - test_size))
+	X_train = X[:n_train]
+	y_train = y[:n_train]
+	X_test = X[n_train:]
+	y_test = y[n_train:]
+
+	return X_train, X_test, y_train, y_test

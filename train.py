@@ -18,23 +18,12 @@ mnist = mnist.drop_nulls()
 labels = mnist[:, 0].to_numpy().flatten()
 images = mnist[:, 1:].to_numpy() / 255
 
-# splitting data
-def train_test_split(X, y, test_size):
-	samples = X.shape[0]
-	n_train = int(samples * (1 - test_size))
-	X_train = X[:n_train]
-	y_train = y[:n_train]
-	X_test = X[n_train:]
-	y_test = y[n_train:]
-
-	return X_train, X_test, y_train, y_test
-
-
 network = ntwk.NeuralNetwork(activation_func = op.sigmoid)
 # convert labels to output of columns
 y = np.eye(10)[labels]
 
-X_train, X_test, y_train, y_test = train_test_split(images, y, test_size = 0.15)
+# splitting data
+X_train, X_test, y_train, y_test = op.train_test_split(images, y, test_size = 0.15)
 
 network.fit(X_train, 
 y_train,

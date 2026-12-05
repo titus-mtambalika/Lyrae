@@ -2,8 +2,6 @@ import polars as pl
 import numpy as np
 from models import optimization as op
 from models import network as ntwk
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import r2_score
 import subprocess
 import os.path as path
 
@@ -20,6 +18,18 @@ mnist = mnist.drop_nulls()
 labels = mnist[:, 0].to_numpy().flatten()
 images = mnist[:, 1:].to_numpy() / 255
 
+# splitting data
+def train_test_split(X, y, test_size):
+	samples = X.shape[0]
+	n_train = int(samples * (1 - test_size))
+	X_train = X[:n_train]
+	y_train = y[:n_train]
+	X_test = X[n_train:]
+	y_test = y[n_train:]
+
+	return X_train, X_test, y_train, y_test
+
+
 network = ntwk.NeuralNetwork(activation_func = op.sigmoid)
 # convert labels to output of columns
 y = np.eye(10)[labels]
@@ -28,11 +38,7 @@ X_train, X_test, y_train, y_test = train_test_split(images, y, test_size = 0.15)
 
 network.fit(X_train, 
 y_train,
-epochs = 3000, 
+epochs = 3, 
 learning_rate = 0.01,
-batch_size = 128,
+batch_size = 1024,
 )
-
-score = r2_score(y_test, network.predict(X_test))
-
-print(f"Score = {score}")

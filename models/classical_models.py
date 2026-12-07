@@ -1,25 +1,27 @@
 import numpy as np
 from models import optimization as op
 
-class LinearRegression:
+class LinearRegression():
 	def __init__(self):
 		self.weights = None
 		self.bias = None
-	
-	def fit(self, X, y, epochs = 3000, learning_rate = 0.01):
+
+	def fit(self, X, y, lr = 0.01, epochs = 5000):
 		n_samples, n_features = X.shape
-		self.loss_report = np.array([])
+		n_output = y.shape[-1] if y.ndim == 2 else 1
 		if self.weights is None:
-			self.weights = np.random.random((n_features, 1))
+			self.weights = np.random.randn(n_features, n_output)
 		if self.bias is None:
-			self.bias = 0 
-			
+			self.bias = np.zeros((1, n_output))
+
 		for epoch in range(epochs):
-			prediction = X @ self.weights + self.bias
+			# Taking loss = (pred - y) ** 2
+			dL_dpred = self.predict(X) - y
 			
-			self.weights -= (learning_rate / n_samples) * (X.T @ (prediction - y))
-			self.bias -= learning_rate * np.mean(prediction - y)
-			
+			# update weights 
+			self.weights -= lr *( X.T @ dL_dpred) / n_output
+			self.bias -= lr * np.mean(dL_dpred, axis = 0) / n_output
+
 	def predict(self, X):
 		return X @ self.weights + self.bias
 

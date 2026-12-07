@@ -115,8 +115,8 @@ class NeuralNetwork:
 			layer.bias -= n * self.learning_rate * np.sum(local_delta, axis = 0)
 			delta = np.clip(da_da1, -1000, 1000)
 		
-	def predict(self, X, threshold = 0.5):
-		return (self._feed_forward(X) > threshold).astype(np.int32)
+	def predict(self, X):
+		return np.argmax(self._feed_forward(X), axis = -1)
 		
 	def _mini_batch(self, X, y, epochs, batch_size = 128):
 		n_samples, _ = X.shape
